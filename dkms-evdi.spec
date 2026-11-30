@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    1.15.1
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    DisplayLink VGA/HDMI display driver kernel module
 License:    GPLv2
 URL:        https://github.com/DisplayLink/evdi
@@ -17,6 +17,8 @@ BuildRequires:  sed
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
 Requires:   %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
 Requires:   dkms
+Requires(post): dkms
+Requires(preun): dkms
 
 %description
 The DisplaLink %{version} display driver kernel module for kernel %{kversion}.
@@ -49,6 +51,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 1.15.1-2
+- Require dkms for the scriptlets.
+
 * Tue Sep 15 2026 Simone Caronni <negativo17@gmail.com> - 1.15.1-1
 - Update to 1.15.1.
 
