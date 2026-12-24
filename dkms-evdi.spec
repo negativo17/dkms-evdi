@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    1.15.1
-Release:    2%{?dist}
+Release:    3%{?dist}
 Summary:    DisplayLink VGA/HDMI display driver kernel module
 License:    GPLv2
 URL:        https://github.com/DisplayLink/evdi
@@ -12,6 +12,7 @@ BuildArch:  noarch
 Source0:    %{url}/archive/v%{version}.tar.gz#/%{dkms_name}-%{version}.tar.gz
 Source1:    %{name}.conf
 
+BuildRequires:  dkms-rpm-macros
 BuildRequires:  sed
 
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
@@ -38,19 +39,18 @@ mkdir -p %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 cp -fr module/* %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 
 %post
-dkms add -m %{dkms_name} -v %{version} -q --rpm_safe_upgrade || :
-# Rebuild and make available for the currently running kernel:
-dkms build -m %{dkms_name} -v %{version} -q --force
-dkms install -m %{dkms_name} -v %{version} -q --force
+%dkms_post
 
 %preun
-# Remove all versions from DKMS registry:
-dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
+%dkms_preun
 
 %files
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 1.15.1-3
+- Use the dkms scriptlet macros.
+
 * Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 1.15.1-2
 - Require dkms for the scriptlets.
 
